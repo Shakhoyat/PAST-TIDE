@@ -1,21 +1,14 @@
 """
-TIDE v23 Configuration – PAST-TIDE
-===================================
+PAST-TIDE Configuration
+=======================
 Prototype-Anchored Statement Tuning with Topic-Invariant Normalization.
 
-Architecture (novelty for LREC-COLING 2026):
+Architecture:
   1. mDeBERTa-v3-base backbone + pre-trained MLM head
   2. Statement Tuning: cloze-style [MASK] prediction with verbalizer
   3. Prototypical Contrastive Learning (PCL): learnable class prototypes
   4. Topic-Conditional Layer Normalization (T-CLN): for Subtask B
   5. R-Drop regularization: KL-divergence consistency across dropout masks
-
-Removed from v22:
-  - CDCM (actively destroyed discriminative signal)
-  - SupCon (failed at batch_size=8)
-  - NLI auxiliary head (same input/labels → no information gain)
-  - TA attention (constant bias on fixed target = placebo)
-  - Entity-swap augmentation (created contradictory labels)
 """
 
 from dataclasses import dataclass, field
@@ -23,7 +16,7 @@ from typing import Dict, List
 
 
 @dataclass
-class TIDEv23Config:
+class TIDEv23Config:  # kept as TIDEv23Config for checkpoint compatibility
     # ── Backbone ─────────────────────────────────────────────────────
     model_name: str = "microsoft/mdeberta-v3-base"
     hidden_dim: int = 768

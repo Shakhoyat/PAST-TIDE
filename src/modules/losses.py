@@ -1,11 +1,8 @@
 """
-Loss Functions for TIDE v23 (PAST-TIDE)
-========================================
+Loss Functions for PAST-TIDE
+=============================
 - FocalLoss:  class-weighted focal loss for the primary statement-tuning CE
 - RDropLoss:  symmetric KL-divergence between two dropout-masked outputs
-
-Removed from v22:
-  - SupConLoss (replaced by PCL module in modules/pcl.py)
 """
 
 import torch

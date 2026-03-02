@@ -1,5 +1,6 @@
 """
-PAST-TIDE: Prototype-Anchored Statement Tuning with Topic-Invariant Detection and Ensembling.
+PAST-TIDE: Prototype-Anchored Statement Tuning with Topic-Invariant
+Normalization for Stance Detection.
 
 A unified stance detection system for the StanceNakba 2026 Shared Task
 at NakbaNLP@LREC-COLING 2026.

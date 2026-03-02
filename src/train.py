@@ -1,16 +1,7 @@
 """
-TIDE v23 Training Script – PAST-TIDE
-======================================
+PAST-TIDE Training Script
+==========================
 Statement Tuning + Prototypical Contrastive Learning + R-Drop + T-CLN.
-
-Key differences from v22:
-  ✓ Input formatted as cloze template with [MASK]
-  ✓ Verbalizer-based classification via pre-trained MLM head
-  ✓ PCL replaces SupCon (works at batch_size=1)
-  ✓ R-Drop: two forward passes with KL consistency
-  ✓ T-CLN for Subtask B cross-topic invariance
-  ✓ Back-translation augmentation replaces entity-swap
-  ✗ Removed: CDCM, SupCon, NLI head, TA attention, entity-swap
 
 Unified for Subtask A and B via --task flag.
 """
@@ -53,7 +44,7 @@ def _ensure_runtime_dependencies() -> None:
         return
     if not _is_kaggle():
         raise RuntimeError(f"Missing: {missing}")
-    print(f"[TIDEv23] Installing: {missing}")
+    print(f"[PAST-TIDE] Installing: {missing}")
     subprocess.check_call(
         [sys.executable, "-m", "pip", "install", "-q", "--upgrade", *missing]
     )
@@ -803,12 +794,12 @@ class KFoldTrainer:
 # ═══════════════════════════════════════════════════════════════════════
 
 def main():
-    parser = argparse.ArgumentParser(description="TIDE v23 (PAST-TIDE) Training")
+    parser = argparse.ArgumentParser(description="PAST-TIDE Training")
     parser.add_argument("--data_dir", type=str, required=True)
     parser.add_argument(
         "--output_dir",
         type=str,
-        default="/kaggle/working/checkpoints_v23",
+        default="/kaggle/working/checkpoints",
     )
     parser.add_argument(
         "--task", type=str, default="A", choices=["A", "B", "a", "b"],

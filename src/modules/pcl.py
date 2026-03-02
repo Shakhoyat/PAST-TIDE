@@ -1,7 +1,7 @@
 """
 Prototypical Contrastive Learning (PCL) Module
 ===============================================
-Replaces SupCon from v22.  SupCon fails at batch_size=8 because the
+Replaces SupCon.  SupCon fails at batch_size=8 because the
 gradient quality depends on the number of in-batch negatives (~5.3 expected).
 
 PCL contrasts each sample against K *learnable class prototypes* rather

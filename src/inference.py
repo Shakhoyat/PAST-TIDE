@@ -1,11 +1,11 @@
 """
-TIDE v23 Inference Script – PAST-TIDE
-======================================
+PAST-TIDE Inference Script
+===========================
 Ensemble inference across K-fold checkpoints using verbalizer-based
 classification from the pre-trained MLM head.
 
 No R-Drop at inference time — single forward pass per model.
-Final predictions are majority vote across folds.
+Final predictions are majority vote or probability averaging across folds.
 """
 
 import os
@@ -42,7 +42,7 @@ def _ensure_runtime_dependencies() -> None:
         return
     if not _is_kaggle():
         raise RuntimeError(f"Missing: {missing}")
-    print(f"[TIDEv23] Installing: {missing}")
+    print(f"[PAST-TIDE] Installing: {missing}")
     subprocess.check_call(
         [sys.executable, "-m", "pip", "install", "-q", "--upgrade", *missing]
     )
@@ -282,18 +282,18 @@ def load_test_data(
 
 def main():
     parser = argparse.ArgumentParser(
-        description="TIDE v23 (PAST-TIDE) Inference",
+        description="PAST-TIDE Inference",
     )
     parser.add_argument("--data_dir", type=str, required=True)
     parser.add_argument(
         "--checkpoint_dir",
         type=str,
-        default="/kaggle/working/checkpoints_v23",
+        default="/kaggle/working/checkpoints",
     )
     parser.add_argument(
         "--output_path",
         type=str,
-        default="/kaggle/working/submission_v23.csv",
+        default="/kaggle/working/submission.csv",
     )
     parser.add_argument(
         "--task", type=str, default="A", choices=["A", "B", "a", "b"],

@@ -1,4 +1,4 @@
-# PAST-TIDE: Prototype-Anchored Statement Tuning with Topic-Invariant Detection and Ensembling
+# PAST-TIDE: Prototype-Anchored Statement Tuning with Topic-Invariant Normalization for Stance Detection
 
 [![Paper](https://img.shields.io/badge/Paper-LREC--COLING%202026-blue)](https://lrec2026.info/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -60,7 +60,7 @@ Input: [CLS] text [SEP] Regarding {target}, this author's stance is [MASK]. [SEP
 
 | System | Subtask A (EN) | Subtask B (AR) |
 |---|:---:|:---:|
-| PAST-TIDE (v23) | **0.79** | **0.79** |
+| PAST-TIDE | **0.79** | **0.79** |
 
 **Parameter efficiency**: Only **2,304 new parameters** (PCL prototypes) for Subtask A. The MLM head + verbalizer add zero parameters.
 
@@ -69,7 +69,7 @@ Input: [CLS] text [SEP] Regarding {target}, this author's stance is [MASK]. [SEP
 ## Installation
 
 ```bash
-git clone https://github.com/<your-username>/PAST-TIDE.git
+git clone https://github.com/Shakhoyat/PAST-TIDE.git
 cd PAST-TIDE
 pip install -r requirements.txt
 ```
@@ -136,7 +136,7 @@ PAST-TIDE/
 ├── src/
 │   ├── __init__.py
 │   ├── config.py            # All hyperparameters and label mappings
-│   ├── model.py             # PASTIDEv23 model (Statement Tuning + PCL + T-CLN)
+│   ├── model.py             # PAST-TIDE model (Statement Tuning + PCL + T-CLN)
 │   ├── train.py             # K-fold training with R-Drop and back-translation
 │   ├── inference.py         # Ensemble inference across K-fold checkpoints
 │   └── modules/
@@ -176,7 +176,7 @@ PAST-TIDE/
 
 ## Training Details
 
-- **Hardware**: Single NVIDIA T4 GPU (16 GB), Kaggle free tier
+- **Hardware**: Dual NVIDIA T4 GPUs (2×16 GB), Kaggle free tier
 - **Training time**: ~3 hours for 5-fold CV
 - **Mixed precision**: FP16 with gradient checkpointing
 - **Augmentation**: Back-translation via [Helsinki-NLP/opus-mt](https://huggingface.co/Helsinki-NLP) models
@@ -200,15 +200,17 @@ If you use this code, please cite our paper:
 
 ```bibtex
 @inproceedings{shujon-etal-2026-blackwell-stancenakba,
-    title     = "{T}he {B}lackwell {C}ollective at {S}tance{N}akba 2026: 
-                 {PAST}-{TIDE} -- Prototype-Anchored Statement Tuning with 
+    title     = "{T}he {B}lackwell {C}ollective at {S}tance{N}akba 2026:
+                 {PAST}-{TIDE} -- Prototype-Anchored Statement Tuning with
                  Topic-Invariant Normalization for Stance Detection",
-    author    = "Shujon, Md. Shakhoyat Rahman and 
-                 Jim, MD Jahid Hasan and 
+    author    = "Shujon, Md. Shakhoyat Rahman and
+                 Jim, MD Jahid Hasan and
                  Islam, Md. Milon",
-    booktitle = "Proceedings of the NakbaNLP Workshop at LREC-COLING 2026",
+    booktitle = "Proceedings of the 15th International Conference on
+                 Language Resources and Evaluation (LREC'26)",
+    month     = may,
     year      = "2026",
-    publisher = "European Language Resources Association (ELRA)",
+    address   = "Palma, Spain",
 }
 ```
 

@@ -1,6 +1,6 @@
 """
-TIDE v23 – Prototype-Anchored Statement Tuning (PAST-TIDE)
-===========================================================
+PAST-TIDE – Prototype-Anchored Statement Tuning
+================================================
 Architecture
     mDeBERTa-v3-base  (loaded via AutoModelForMaskedLM for pre-trained LM head)
       └─ Statement Tuning interface  (cloze [MASK] + verbalizer)
@@ -8,11 +8,10 @@ Architecture
       └─ Prototypical Contrastive head (3 learnable class prototypes)
       └─ R-Drop  (two forward passes, handled in training loop)
 
-The "implication paradigm":
-  Instead of  f(CLS) → stance_label,
-  we compute  P([MASK] = verbalizer_word | text, template) → stance_label.
-  This reuses the pre-trained MLM head as a "warm-start" classifier,
-  giving far better sample efficiency on 1,400 samples.
+Instead of  f(CLS) → stance_label,
+we compute  P([MASK] = verbalizer_word | text, template) → stance_label.
+This reuses the pre-trained MLM head as a warm-start classifier,
+giving far better sample efficiency on ~1,000 samples.
 """
 
 import re
